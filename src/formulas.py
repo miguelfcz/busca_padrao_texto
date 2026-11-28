@@ -33,19 +33,24 @@ def f3(n: int, m: int) -> int:
 
 
 # ---------------------------------------------------------------------------
-# Contrato reservado para o Integrante 2 (f4, f5 e f6)
+# Parte 2: fórmulas f4, f5 e f6
 # ---------------------------------------------------------------------------
 
 def f4(n: int, m: int) -> int:
-    raise NotImplementedError("Pendente: fórmula do Integrante 2 (v4).")
+    """Primitivas executadas na v4 na entrada de pior caso."""
+    L = n - m + 1
+    return 6 * L * m + 3 * L + 6
 
 
 def f5(n: int, m: int) -> int:
-    raise NotImplementedError("Pendente: fórmula do Integrante 2 (v5).")
+    """Primitivas executadas na v5 na entrada de pior caso."""
+    L = n - m + 1
+    return 6 * L * m - L + 8
 
 
 def f6(n: int, m: int) -> int:
-    raise NotImplementedError("Pendente: fórmula do Integrante 2 (v6).")
+    """Primitivas executadas na v6 (KMP) na entrada de pior caso: Theta(n + m)."""
+    return 15 * n + 9 * m - 9
 
 
 FORMULAS = {
