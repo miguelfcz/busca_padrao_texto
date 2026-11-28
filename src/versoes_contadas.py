@@ -123,8 +123,7 @@ def ocorrencias_v3_cont(t: str, n: int, p: str, m: int) -> tuple[int, int]:
 
 # ---------------------------------------------------------------------------
 # Parte 2: versões v4, v5 e v6
-# Mesmo código de versoes_limpas.py. Onde a versão limpa usa "elif",
-# aqui vira "else: if" para poder contar a comparação do elif.
+# (os "elif" da versão limpa viram "else: if" para contar a comparação)
 # ---------------------------------------------------------------------------
 
 def ocorrencias_v4_cont(t: str, n: int, p: str, m: int) -> tuple[int, int]:
@@ -187,7 +186,7 @@ def ocorrencias_v5_cont(t: str, n: int, p: str, m: int) -> tuple[int, int]:
 def ocorrencias_v6_cont(t: str, n: int, p: str, m: int) -> tuple[int, int]:
     """Versão 6 (KMP) instrumentada com contador de primitivas."""
     c = 0
-    # --- 1) Pré-processamento do vetor lps ---
+    # 1) Pré-processamento do vetor lps
     lps = [0] * m; c += m + 1  # zerar m posições (m), = (1)
     borda = 0; c += 1
     q = 1; c += 1
@@ -200,13 +199,13 @@ def ocorrencias_v6_cont(t: str, n: int, p: str, m: int) -> tuple[int, int]:
             borda += 1; c += 1
             lps[q] = borda; c += 2  # lps[q] (1), = (1)
             q += 1; c += 1
-        else:  # elif borda > 0
+        else:
             c += 1  # borda > 0
             if borda > 0:
                 borda = lps[borda - 1]; c += 3  # borda - 1 (1), lps[...] (1), = (1)
             else:
                 q += 1; c += 1
-    # --- 2) Busca ---
+    # 2) Busca
     total = 0; c += 1
     i = 0; c += 1
     j = 0; c += 1
@@ -222,7 +221,7 @@ def ocorrencias_v6_cont(t: str, n: int, p: str, m: int) -> tuple[int, int]:
             if j == m:
                 total += 1; c += 1
                 j = lps[j - 1]; c += 3  # j - 1 (1), lps[...] (1), = (1)
-        else:  # elif j > 0
+        else:
             c += 1  # j > 0
             if j > 0:
                 j = lps[j - 1]; c += 3  # j - 1 (1), lps[...] (1), = (1)

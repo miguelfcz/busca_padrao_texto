@@ -91,7 +91,6 @@ def ocorrencias_v4(t: str, n: int, p: str, m: int) -> int:
             if t[i + j] != p[j]:
                 break
             j += 1
-        # Se o laço interno não parou no break, j chegou a m: casou tudo.
         if j == m:
             total += 1
         i += 1
@@ -105,7 +104,6 @@ def ocorrencias_v5(t: str, n: int, p: str, m: int) -> int:
     p0 = p[0]
     i = 0
     while i <= limite:
-        # Filtro barato: só entra no laço interno se o 1º caractere casar.
         if t[i] == p0:
             j = 1
             while j < m:
@@ -121,25 +119,23 @@ def ocorrencias_v5(t: str, n: int, p: str, m: int) -> int:
 def ocorrencias_v6(t: str, n: int, p: str, m: int) -> int:
     """Versão 6: troca de estratégia para o algoritmo KMP (Theta(n + m)).
 
-    lps[q] = tamanho da maior borda de p[0..q], ou seja, do maior prefixo
-    de p[0..q] que também é sufixo dele (sem ser o trecho inteiro).
-    Exemplo: p = "abab" -> lps = [0, 0, 1, 2].
+    lps[q] = tamanho do maior prefixo próprio de p[0..q] que também é sufixo dele.
     """
-    # 1) Pré-processamento: monta lps olhando só para o padrão.
+    # 1) Pré-processamento do vetor lps
     lps = [0] * m
-    borda = 0  # tamanho da borda de p[0..q-1]
+    borda = 0
     q = 1
     while q < m:
         if p[q] == p[borda]:
-            borda += 1  # a borda cresce um caractere
+            borda += 1
             lps[q] = borda
             q += 1
         elif borda > 0:
-            borda = lps[borda - 1]  # tenta a próxima borda menor
+            borda = lps[borda - 1]
         else:
-            q += 1  # não há borda: lps[q] continua 0
+            q += 1
 
-    # 2) Busca: i nunca volta; j = quantos caracteres de p já casaram.
+    # 2) Busca: i nunca volta, só j recua via lps
     total = 0
     i = 0
     j = 0
@@ -149,11 +145,11 @@ def ocorrencias_v6(t: str, n: int, p: str, m: int) -> int:
             j += 1
             if j == m:
                 total += 1
-                j = lps[j - 1]  # reaproveita a borda: acha ocorrências sobrepostas
+                j = lps[j - 1]  # permite ocorrências sobrepostas
         elif j > 0:
-            j = lps[j - 1]  # falhou depois de casar j caracteres: recua só o j
+            j = lps[j - 1]
         else:
-            i += 1  # falhou já no 1º caractere: avança no texto
+            i += 1
     return total
 
 

@@ -37,29 +37,19 @@ def f3(n: int, m: int) -> int:
 # ---------------------------------------------------------------------------
 
 def f4(n: int, m: int) -> int:
-    """Primitivas executadas na v4 na entrada de pior caso.
-
-    Cada uma das L posições custa 6m + 3; fora dos laços, 6.
-    """
+    """Primitivas executadas na v4 na entrada de pior caso."""
     L = n - m + 1
     return 6 * L * m + 3 * L + 6
 
 
 def f5(n: int, m: int) -> int:
-    """Primitivas executadas na v5 na entrada de pior caso.
-
-    Cada uma das L posições custa 6m - 1; fora dos laços, 8.
-    """
+    """Primitivas executadas na v5 na entrada de pior caso."""
     L = n - m + 1
     return 6 * L * m - L + 8
 
 
 def f6(n: int, m: int) -> int:
-    """Primitivas executadas na v6 (KMP) na entrada de pior caso.
-
-    Pré-processamento (lps): 17m - 22.  Busca: 15L + 7m - 2.
-    Soma: 15L + 24m - 24 = 15n + 9m - 9  ->  Theta(n + m).
-    """
+    """Primitivas executadas na v6 (KMP) na entrada de pior caso: Theta(n + m)."""
     return 15 * n + 9 * m - 9
 
 
