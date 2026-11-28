@@ -34,21 +34,21 @@ pip install -r requirements.txt
 
 ---
 
-## O que falta fazer (para vocês dois)
+## Parte 2 (feita)
 
-### Parte 2 (v4, v5 e v6 + análise delas)
+- `v4`, `v5` e `v6` implementadas em `src/versoes_limpas.py` e `src/versoes_contadas.py`, sem mexer em `v0..v3`:
+  - `v4`: tira a variável `iguais` e testa `j == m` depois do laço interno.
+  - `v5`: guarda `p0 = p[0]`, testa `t[i] == p0` e começa `j` em `1`.
+  - `v6`: KMP com vetor `lps`, contando sobreposições.
+- Fórmulas no pior caso em `src/formulas.py` (`L = n - m + 1`):
+  - `f4 = 6Lm + 3L + 6`
+  - `f5 = 6Lm - L + 8`
+  - `f6 = 15n + 9m - 9`, que é Θ(n + m).
+- `python tests/test_equivalencia.py` passa de `v0` até `v6` (equivalência e contadores).
 
-Só preencher as funções de `v4`, `v5` e `v6` nos 3 arquivos de `src/`, mantendo a assinatura igual e sem mexer em `v0..v3`:
+---
 
-1. Em `src/versoes_limpas.py` e `src/versoes_contadas.py`:
-   - `v4`: tirar a variável `iguais` e checar `j == m` no final do laço interno.
-   - `v5`: salvar `p0 = p[0]` antes do laço, testar `t[i] == p0` e começar `j` em `1`.
-   - `v6`: implementar o KMP (com vetor `lps`), mantendo a contagem de sobreposições.
-   - Nas versões `_cont`, usar `while` explícito e somar `c += 1` em cada primitiva.
-2. Em `src/formulas.py`:
-   - Escrever `f4`, `f5` e `f6` para a entrada de pior caso (`t = 'a' * n`, `p = 'a' * (m - 1) + 'b'`).
-3. Rodar `python tests/test_equivalencia.py` e confirmar que `v0` até `v6` passam em tudo.
-4. Escrever a parte de `v4..v6` (antes/depois, justificativa e `f(n, m)`) e a tabela de evolução para o relatório.
+## O que falta fazer
 
 ### Parte 3 (experimento, gráficos e relatório final)
 
