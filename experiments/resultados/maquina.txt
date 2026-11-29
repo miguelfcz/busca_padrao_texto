@@ -1,0 +1,7 @@
+processador: 13th Gen Intel(R) Core(TM) i5-13420H
+nucleos: 12
+memoria: 14.6 GB
+sistema: Linux 7.0.0-43-generic
+python: 3.14.4
+repeticoes por tamanho: 5 (mediana)
+ganho total v0/v6 em n = 1000000, m = 100: 70.0x
