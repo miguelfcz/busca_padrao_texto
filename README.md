@@ -48,18 +48,43 @@ pip install -r requirements.txt
 
 ---
 
-## O que falta fazer
+## Parte 3 (feita): experimento e gráficos
 
-### Parte 3 (experimento, gráficos e relatório final)
+Rodei tudo no mesmo PC, sem nada pesado aberto:
 
-Fazer depois que a Parte 2 estiver pronta e testada (rodar tudo no mesmo PC):
+- Intel Core i5-13420H (12 threads), 14,6 GB de RAM, Linux, Python 3.14.4
 
-1. Criar `experiments/rodar_experimento.py`:
-   - Usar o pior caso (`t = 'a' * n`, `p = 'a' * (m - 1) + 'b'`), fixar um `m` (ex.: `100`) e testar pelo menos 8 tamanhos de `n`.
-   - Medir o tempo das funções de `src/versoes_limpas.py` com `time.perf_counter()` (5 repetições por tamanho, pegando a mediana). Se `v0..v5` demorarem muito nos `n` maiores, parar nelas no maior `n` viável e continuar só a `v6`.
-   - Conferir os contadores (`src/versoes_contadas.py`) contra `src/formulas.py`.
-   - Calcular quantas vezes `v6` foi mais rápida que `v0` no maior `n` em que as duas rodaram.
-   - Salvar os resultados em `experiments/resultados/` e anotar CPU, RAM, SO e versão do Python.
-2. Criar `experiments/gerar_graficos.py`:
-   - Gerar o gráfico Big-Theta da `v0`, o gráfico `tempo x n` (todas juntas) e o gráfico `(tempo / f(n, m)) x n`.
-3. Juntar todas as etapas no PDF final (`docs/relatorio_final.pdf`) com as conclusões e atualizar este README para a entrega.
+### Como reproduzir
+
+```bash
+pip install -r requirements.txt
+python experiments/rodar_experimento.py   # uns 10 a 15 minutos
+python experiments/gerar_graficos.py
+```
+
+O `rodar_experimento.py`:
+
+- usa o pior caso do anexo (`t = 'a' * n`, `p = 'a' * (m - 1) + 'b'`);
+- confere o contador de todas as versões contra `src/formulas.py` nos mesmos `n` do experimento;
+- mede o tempo com `time.perf_counter()` (5 repetições, mediana), com a geração das strings fora do cronômetro;
+- faz duas curvas: `m = 100` com 8 valores de `n` (10.000 até 1.000.000) e `n = 100.000` com `m` de 5 até 1.000.
+
+Como o Python deu conta, deu pra rodar todas as versões até `n = 1.000.000`, então não precisou parar a v0 antes.
+
+### Resultados (em `experiments/resultados/`)
+
+- `tabela_primitivas.csv`: contador x fórmula. Bateu nos 8 tamanhos, nas 7 versões (diferença 0).
+- `tabela_tempos.csv` e `tabela_tempos_m.csv`: medianas de tempo.
+- `tabela_theta_v0.csv` e `grafico_theta_v0.png`: `c1 = 7` e `c2 = 11` (valem pra `m >= 5` e `n >= m`).
+- `grafico_tempo_n.png` (e a versão em escala log), `grafico_razao_n.png` e `grafico_tempo_m.png`.
+- `maquina.txt`: dados do PC.
+
+Resumo do que saiu:
+
+- Ganho total em `n = 1.000.000`, `m = 100`: v0 levou 4,34 s e a v6 0,062 s, ou seja, a v6 foi **70x mais rápida**.
+- A razão tempo / f(n, m) ficou praticamente parada (entre 4,1 e 4,6 ns por primitiva) em todas as versões, que era o esperado.
+- Variando o `m`, v0 até v5 crescem junto com ele e a v6 (KMP) fica parada em uns 6 ms.
+
+## O que falta
+
+- Juntar os textos das Etapas 1 a 5 no `docs/relatorio_final.pdf`.
